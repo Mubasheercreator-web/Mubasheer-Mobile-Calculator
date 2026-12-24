@@ -1,0 +1,1237 @@
+:root {
+  --background: #102642;
+  --surface: #0b1b30;
+  --surface-light: #1a3555;
+  --border: #35577e;
+  --text: #f5f7fc;
+  --muted: #a9c5e9;
+  --blue: #2055dc;
+  --blue-light: #3476ef;
+  --teal: #155568;
+  --green: #07813e;
+  --red: #bd171c;
+  --gold: #f5d16f;
+  --shadow: 0 4px 10px rgba(0,0,0,.22);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  min-height: 100%;
+  background: var(--background);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: linear-gradient(145deg, #0b1b30, #173b63);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  color: var(--text);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:active {
+  transform: scale(.97);
+  filter: brightness(1.18);
+}
+
+#splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background: #020b1a;
+  animation: splash-out .5s ease 2.2s forwards;
+}
+
+.splash-logo {
+  width: 105px;
+  height: 105px;
+  display: grid;
+  place-items: center;
+  border: 3px solid #d9b94d;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #183b70, #07172d);
+  color: #ffdc39;
+  font-size: 76px;
+  font-weight: 900;
+  box-shadow: 0 0 25px #2455a8;
+}
+
+.splash-title {
+  font-size: clamp(22px, 6vw, 34px);
+  font-weight: 800;
+  text-align: center;
+  background: linear-gradient(90deg, #ff3b3b, #ffb52e, #e9e83c, #35df79, #32bfff, #d65aff);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: glow 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { filter: drop-shadow(0 0 3px #ffae32); }
+  to { filter: drop-shadow(0 0 12px #398cff); }
+}
+
+@keyframes splash-out {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+.app {
+  width: 100%;
+  max-width: 620px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 12px 14px 22px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 64px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-logo {
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #d5b54c;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #1c4a91, #102442);
+  color: #ffdb39;
+  font-size: 39px;
+  font-weight: 900;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: clamp(19px, 5vw, 27px);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.header-button {
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+  background: #1c304b;
+  font-size: 29px;
+}
+
+.welcome {
+  margin: 12px 4px 16px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.display-panel {
+  min-height: 190px;
+  padding: 17px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+#expression-display {
+  min-height: 25px;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  text-align: right;
+  font-size: 16px;
+}
+
+#display {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow-wrap: anywhere;
+  text-align: right;
+  font-size: clamp(42px, 12vw, 58px);
+  font-weight: 700;
+}
+
+.display-footer {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.quick-tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin: 12px 0;
+}
+
+.quick-tools button {
+  min-width: 0;
+  min-height: 57px;
+  padding: 7px 3px;
+  border: 1px solid #3976cf;
+  border-radius: 17px;
+  background: #19385f;
+  font-size: clamp(12px, 3.3vw, 16px);
+  font-weight: 700;
+}
+
+.keypad, .scientific-panel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.keypad button, .scientific-panel button {
+  min-width: 0;
+  min-height: 64px;
+  padding: 8px 2px;
+  border-radius: 18px;
+  background: #293f5b;
+  box-shadow: var(--shadow);
+  font-size: clamp(19px, 5vw, 25px);
+  font-weight: 700;
+}
+
+.keypad .clear {
+  background: var(--red);
+  border-color: #d33b3b;
+}
+
+.keypad .utility {
+  background: #43546b;
+}
+
+.keypad .operator {
+  background: var(--blue);
+  border-color: #326df0;
+}
+
+.keypad .equal {
+  background: var(--green);
+  border-color: #13a45b;
+}
+
+.scientific-panel {
+  margin-top: 12px;
+}
+
+.scientific-panel button {
+  min-height: 58px;
+  background: var(--teal);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.converter-page {
+  padding: 16px 4px 22px;
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.page-heading h2 {
+  margin: 0;
+  font-size: clamp(22px, 6vw, 29px);
+}
+
+.back-button {
+  min-height: 52px;
+  padding: 10px 17px;
+  border: 0;
+  border-radius: 16px;
+  background: #263f5e;
+  white-space: nowrap;
+}
+
+.converter-page > p {
+  color: #c1cde0;
+  line-height: 1.5;
+  margin: 18px 0 24px;
+}
+
+.converter-page label {
+  display: block;
+  margin: 15px 0 8px;
+  color: #c7d7ef;
+  font-size: 17px;
+}
+
+.converter-page input,
+.converter-page select {
+  width: 100%;
+  min-width: 0;
+  height: 58px;
+  padding: 0 14px;
+  border: 1.5px solid #3976cf;
+  border-radius: 17px;
+  outline: none;
+  background: #102440;
+  color: white;
+  font-size: 18px;
+}
+
+.converter-page input:focus,
+.converter-page select:focus {
+  border-color: #f4d06c;
+}
+
+.conversion-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr);
+  align-items: end;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.conversion-row > div {
+  min-width: 0;
+}
+
+.conversion-row select {
+  padding: 0 8px;
+  font-size: clamp(13px, 3.8vw, 17px);
+}
+
+.swap-button {
+  width: 52px;
+  height: 55px;
+  margin-bottom: 0;
+  border: 0;
+  border-radius: 15px;
+  background: var(--blue);
+  font-size: 26px;
+}
+
+.result-panel {
+  margin: 25px 0 17px;
+  min-height: 170px;
+  padding: 22px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  border: 1.5px solid #bba45c;
+  border-radius: 26px;
+  background: #12314c;
+  text-align: center;
+}
+
+.result-panel > div {
+  color: #c6d5ea;
+  font-size: 17px;
+}
+
+.result-panel strong {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--gold);
+  font-size: clamp(25px, 7vw, 35px);
+}
+
+.result-panel small {
+  color: #c2d2e7;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.primary-button, .secondary-button {
+  min-height: 62px;
+  padding: 12px;
+  border: 0;
+  border-radius: 16px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.primary-button {
+  background: var(--blue);
+}
+
+.secondary-button {
+  background: #43546b;
+}
+
+.full-button {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.status, .offline-note {
+  color: #aebfd7;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+#history-list {
+  display: grid;
+  gap: 9px;
+}
+
+.history-item {
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.history-item strong {
+  display: block;
+  margin-top: 5px;
+  color: var(--gold);
+}
+
+footer {
+  padding: 16px 0 4px;
+  color: #d0d8e5;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+body.light-mode {
+  --background: #e8eef7;
+  --surface: #ffffff;
+  --surface-light: #edf3fc;
+  --border: #9db4d2;
+  --text: #172a44;
+  --muted: #385d86;
+  background: #e8eef7;
+}
+
+body.light-mode .display-panel,
+body.light-mode .history-item {
+  background: #fff;
+}
+
+body.light-mode .converter-page input,
+body.light-mode .converter-page select {
+  background: #fff;
+  color: #172a44;
+}
+
+body.light-mode .result-panel {
+  background: #e3effb;
+}
+
+body.light-mode .result-panel > div,
+body.light-mode .result-panel small,
+body.light-mode .converter-page > p {
+  color: #38516f;
+}
+
+body.light-mode footer {
+  color: #38516f;
+}
+
+@media (max-width: 370px) {
+  .app {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .brand-logo {
+    width: 45px;
+    height: 45px;
+    flex-basis: 45px;
+    font-size: 33px;
+  }
+
+  .header-button {
+    width: 48px;
+    height: 48px;
+  }
+
+  .keypad, .scientific-panel {
+    gap: 7px;
+  }
+
+  .keypad button, .scientific-panel button {
+    min-height: 57px;
+    border-radius: 14px;
+  }
+}
+
+@media (min-width: 500px) {
+  .app {
+    padding-top: 20px;
+  }
+
+  .display-panel {
+    min-height: 220px;
+  }
+
+  .keypad button {
+    min-height: 72px;
+  }
+}
+
+/* ===== RESPONSIVE PHONE CALCULATOR LAYOUT ===== */
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+}
+
+.app {
+  width: 100%;
+  max-width: 620px;
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
+  min-height: 0;
+  padding: clamp(5px, 1.5vh, 12px) clamp(8px, 2.5vw, 14px);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+}
+
+.app-header {
+  flex: 0 0 auto;
+  min-height: 0;
+  height: clamp(43px, 8vh, 60px);
+  gap: 5px;
+}
+
+.brand {
+  flex: 1 1 auto;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.brand-logo {
+  flex: 0 0 clamp(38px, 10vw, 49px);
+  width: clamp(38px, 10vw, 49px);
+  height: clamp(38px, 10vw, 49px);
+  font-size: clamp(27px, 7vw, 36px);
+  border-radius: 13px;
+}
+
+.brand h1 {
+  min-width: 0;
+  font-size: clamp(14px, 4.2vw, 23px);
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-actions {
+  flex: 0 0 auto;
+  gap: 5px;
+}
+
+.header-button {
+  width: clamp(38px, 11vw, 48px);
+  height: clamp(38px, 11vw, 48px);
+  border-radius: 13px;
+  font-size: 23px;
+}
+
+.welcome {
+  flex: 0 0 auto;
+  margin: 3px 4px 6px;
+  font-size: clamp(12px, 3.5vw, 17px);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#calculator-page.active {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(85px, .85fr) auto minmax(0, 2fr);
+  gap: clamp(5px, 1.2vh, 10px);
+  overflow: hidden;
+}
+
+.display-panel {
+  min-height: 0;
+  height: 100%;
+  padding: clamp(8px, 1.5vh, 15px) clamp(12px, 3vw, 20px);
+  border-radius: clamp(18px, 5vw, 27px);
+}
+
+#expression-display {
+  min-height: 18px;
+  font-size: clamp(12px, 3.5vw, 16px);
+}
+
+#display {
+  min-height: 0;
+  flex: 1 1 auto;
+  font-size: clamp(30px, 10vw, 55px);
+}
+
+.display-footer {
+  flex: 0 0 auto;
+  font-size: clamp(11px, 3.5vw, 15px);
+}
+
+.quick-tools {
+  margin: 0;
+  gap: clamp(4px, 1.5vw, 8px);
+}
+
+.quick-tools button {
+  min-height: 0;
+  height: clamp(38px, 7.5vh, 54px);
+  padding: 3px 2px;
+  border-radius: 12px;
+  font-size: clamp(10px, 3.2vw, 15px);
+  line-height: 1.1;
+}
+
+.keypad {
+  min-height: 0;
+  height: 100%;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: clamp(4px, 1vh, 8px);
+}
+
+.keypad button {
+  min-height: 0;
+  height: 100%;
+  padding: 2px;
+  border-radius: clamp(10px, 3vw, 17px);
+  font-size: clamp(17px, 5vw, 25px);
+}
+
+footer {
+  flex: 0 0 auto;
+  padding: 5px 0 0;
+  font-size: clamp(10px, 2.8vw, 13px);
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Compact scientific controls */
+.scientific-panel {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  max-height: 24%;
+  overflow-y: auto;
+}
+
+.scientific-panel button {
+  min-height: 32px;
+  height: 32px;
+  padding: 2px;
+  font-size: clamp(12px, 3.5vw, 16px);
+  border-radius: 9px;
+}
+
+/* Short screens get tighter spacing */
+@media (max-height: 650px) {
+  .welcome {
+    display: none;
+  }
+
+  #calculator-page.active {
+    grid-template-rows: minmax(65px, .7fr) auto minmax(0, 2fr);
+  }
+
+  .quick-tools button {
+    height: clamp(34px, 6vh, 44px);
+  }
+
+  footer {
+    display: none;
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 350px) {
+  .app {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .brand h1 {
+    font-size: 14px;
+  }
+
+  .header-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .keypad {
+    gap: 4px;
+  }
+}
+
+/* Colourful animated loading screen */
+#splash-screen {
+  gap: clamp(16px, 4vh, 25px);
+  animation: splash-out .5s ease 3.2s forwards;
+}
+
+.splash-logo {
+  animation: logo-pulse 1.2s ease-in-out infinite alternate;
+}
+
+.splash-title {
+  display: inline-block;
+  width: 0;
+  max-width: calc(100vw - 24px);
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid #f5d16f;
+  padding-right: 3px;
+  font-size: clamp(17px, 5.5vw, 32px);
+  animation:
+    splash-typing 2.3s steps(20, end) .15s forwards,
+    cursor-blink .7s step-end infinite,
+    glow 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes splash-typing {
+  from { width: 0; }
+  to { width: 20ch; }
+}
+
+@keyframes cursor-blink {
+  0%, 100% { border-color: #f5d16f; }
+  50% { border-color: transparent; }
+}
+
+@keyframes logo-pulse {
+  from { box-shadow: 0 0 12px #2455a8; }
+  to { box-shadow: 0 0 32px #398cff; }
+}
+
+
+/* ===== MUBASHEER MOBILE CALCULATOR SPLASH ===== */
+#splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background:
+    radial-gradient(ellipse at center, #102d62 0%, #06152f 48%, #010711 100%);
+  border: 3px solid #08dfff;
+  border-radius: 25px;
+  box-shadow:
+    inset 0 0 35px #087dff,
+    inset 0 0 90px #061b48,
+    0 0 25px #00cfff;
+  animation: splash-out .2s ease 1.85s forwards;
+}
+
+#splash-screen .splash-logo {
+  width: clamp(82px, 25vw, 110px);
+  height: clamp(82px, 25vw, 110px);
+  border: 3px solid #ffd83d;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #174b91, #06152e);
+  color: #ffdc39;
+  font-size: clamp(60px, 19vw, 78px);
+  box-shadow: 0 0 18px #087dff, 0 0 35px #087dff;
+  animation: logo-pulse 1s ease-in-out infinite alternate;
+}
+
+#splash-screen .splash-title {
+  display: inline-block;
+  width: 0;
+  max-width: calc(100vw - 36px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: left;
+  border-right: 2px solid #ffe45c;
+  padding-right: 3px;
+  font-size: clamp(11px, 4vw, 21px);
+  line-height: 1.3;
+  background: linear-gradient(
+    90deg,
+    #ff4545, #ffad32, #fff044, #36e779, #22d9ff, #c65bff
+  );
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation:
+    splash-typing 1.5s steps(27, end) .05s forwards,
+    cursor-blink .35s step-end infinite,
+    glow 1s ease-in-out infinite alternate;
+}
+
+@keyframes splash-typing {
+  from { width: 0; }
+  to { width: 27ch; }
+}
+
+
+/* ===== CALCULATOR LAYOUT TEST 3028 ===== */
+
+/* Give the calculation display more room */
+#calculator-page.active {
+  grid-template-rows: minmax(190px, 1.35fr) auto minmax(0, 1fr) !important;
+  gap: 7px !important;
+}
+
+.display-panel {
+  min-height: 190px !important;
+  padding: 18px 20px !important;
+}
+
+#expression-display {
+  font-size: clamp(16px, 4vw, 22px) !important;
+  min-height: 25px !important;
+}
+
+#display {
+  font-size: clamp(42px, 11vw, 64px) !important;
+  min-height: 65px !important;
+}
+
+/* Compact shortcut buttons */
+.quick-tools {
+  gap: 6px !important;
+  margin: 0 !important;
+}
+
+.quick-tools button {
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 3px !important;
+  font-size: clamp(11px, 3.3vw, 15px) !important;
+}
+
+/* Smaller keypad buttons */
+.keypad {
+  min-height: 0 !important;
+  height: 100% !important;
+  gap: 6px !important;
+  grid-template-rows: repeat(5, minmax(0, 1fr)) !important;
+}
+
+.keypad button {
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 2px !important;
+  font-size: clamp(19px, 5vw, 27px) !important;
+  border-radius: 14px !important;
+}
+
+/* Keep the calculator fitted to the available screen */
+#calculator-page.active {
+  overflow: hidden !important;
+}
+
+@media (max-height: 750px) {
+  #calculator-page.active {
+    grid-template-rows: minmax(155px, 1.3fr) auto minmax(0, 1fr) !important;
+  }
+
+  .display-panel {
+    min-height: 155px !important;
+  }
+
+  .quick-tools button {
+    height: 42px !important;
+    min-height: 42px !important;
+  }
+}
+
+
+/* ===== 3028: RESTORE THE OLD DISPLAY / KEYPAD BALANCE ===== */
+
+#calculator-page.active {
+  grid-template-rows: minmax(220px, 1fr) auto auto !important;
+  gap: 7px !important;
+  overflow: hidden !important;
+}
+
+.display-panel {
+  min-height: 0 !important;
+  height: 100% !important;
+  padding: 16px 20px !important;
+}
+
+#expression-display {
+  min-height: 28px !important;
+  font-size: clamp(16px, 4.5vw, 23px) !important;
+}
+
+#display {
+  min-height: 65px !important;
+  font-size: clamp(43px, 11vw, 66px) !important;
+}
+
+.quick-tools {
+  margin: 0 !important;
+  gap: 6px !important;
+}
+
+.quick-tools button {
+  height: clamp(42px, 5.8vh, 58px) !important;
+  min-height: 0 !important;
+  padding: 3px 2px !important;
+  font-size: clamp(10px, 3.2vw, 15px) !important;
+}
+
+.keypad {
+  height: auto !important;
+  min-height: 0 !important;
+  grid-template-rows: repeat(5, clamp(62px, 6.2vh, 90px)) !important;
+  gap: 7px !important;
+}
+
+.keypad button {
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 2px !important;
+  font-size: clamp(19px, 5vw, 27px) !important;
+  border-radius: 15px !important;
+}
+
+/* Keep the calculator footer out of the keypad area */
+#main-app > footer {
+  flex: 0 0 auto;
+  padding: 3px 0 0;
+  font-size: 11px;
+}
+
+@media (max-height: 750px) {
+  .keypad {
+    grid-template-rows: repeat(5, clamp(55px, 6vh, 76px)) !important;
+  }
+
+  #display {
+    font-size: clamp(38px, 10vw, 60px) !important;
+  }
+}
+
+/* Converter, history and settings pages can scroll independently */
+.converter-page.active {
+  display: block !important;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 25px;
+}
+
+/* Loading screen: visible M logo and complete animated name */
+#splash-screen {
+  animation: splash-out .3s ease 2.3s forwards !important;
+  gap: 24px !important;
+}
+
+#splash-screen .splash-logo {
+  display: grid !important;
+  place-items: center !important;
+  width: clamp(85px, 25vw, 110px) !important;
+  height: clamp(85px, 25vw, 110px) !important;
+  font-size: clamp(60px, 19vw, 78px) !important;
+}
+
+#splash-screen .splash-title {
+  width: 0;
+  max-width: calc(100vw - 30px);
+  font-size: clamp(10px, 3.6vw, 18px) !important;
+  animation:
+    splash-typing 1.5s steps(27, end) .05s forwards,
+    cursor-blink .35s step-end infinite,
+    glow 1s ease-in-out infinite alternate !important;
+}
+
+@keyframes splash-typing {
+  from { width: 0; }
+  to { width: 27ch; }
+}
+
+
+/* ===== 3028: RESTORE THE OLD DISPLAY / KEYPAD BALANCE ===== */
+
+#calculator-page.active {
+  grid-template-rows: minmax(220px, 1fr) auto auto !important;
+  gap: 7px !important;
+  overflow: hidden !important;
+}
+
+.display-panel {
+  min-height: 0 !important;
+  height: 100% !important;
+  padding: 16px 20px !important;
+}
+
+#expression-display {
+  min-height: 28px !important;
+  font-size: clamp(16px, 4.5vw, 23px) !important;
+}
+
+#display {
+  min-height: 65px !important;
+  font-size: clamp(43px, 11vw, 66px) !important;
+}
+
+.quick-tools {
+  margin: 0 !important;
+  gap: 6px !important;
+}
+
+.quick-tools button {
+  height: clamp(42px, 5.8vh, 58px) !important;
+  min-height: 0 !important;
+  padding: 3px 2px !important;
+  font-size: clamp(10px, 3.2vw, 15px) !important;
+}
+
+.keypad {
+  height: auto !important;
+  min-height: 0 !important;
+  grid-template-rows: repeat(5, clamp(62px, 6.2vh, 90px)) !important;
+  gap: 7px !important;
+}
+
+.keypad button {
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 2px !important;
+  font-size: clamp(19px, 5vw, 27px) !important;
+  border-radius: 15px !important;
+}
+
+/* Keep the calculator footer out of the keypad area */
+#main-app > footer {
+  flex: 0 0 auto;
+  padding: 3px 0 0;
+  font-size: 11px;
+}
+
+@media (max-height: 750px) {
+  .keypad {
+    grid-template-rows: repeat(5, clamp(55px, 6vh, 76px)) !important;
+  }
+
+  #display {
+    font-size: clamp(38px, 10vw, 60px) !important;
+  }
+}
+
+/* Converter, history and settings pages can scroll independently */
+.converter-page.active {
+  display: block !important;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 25px;
+}
+
+/* Loading screen: visible M logo and complete animated name */
+#splash-screen {
+  animation: splash-out .3s ease 2.3s forwards !important;
+  gap: 24px !important;
+}
+
+#splash-screen .splash-logo {
+  display: grid !important;
+  place-items: center !important;
+  width: clamp(85px, 25vw, 110px) !important;
+  height: clamp(85px, 25vw, 110px) !important;
+  font-size: clamp(60px, 19vw, 78px) !important;
+}
+
+#splash-screen .splash-title {
+  width: 0;
+  max-width: calc(100vw - 30px);
+  font-size: clamp(10px, 3.6vw, 18px) !important;
+  animation:
+    splash-typing 1.5s steps(27, end) .05s forwards,
+    cursor-blink .35s step-end infinite,
+    glow 1s ease-in-out infinite alternate !important;
+}
+
+@keyframes splash-typing {
+  from { width: 0; }
+  to { width: 27ch; }
+}
+
+
+/* ===== 3028: RESTORE THE OLD DISPLAY / KEYPAD BALANCE ===== */
+
+#calculator-page.active {
+  grid-template-rows: minmax(220px, 1fr) auto auto !important;
+  gap: 7px !important;
+  overflow: hidden !important;
+}
+
+.display-panel {
+  min-height: 0 !important;
+  height: 100% !important;
+  padding: 16px 20px !important;
+}
+
+#expression-display {
+  min-height: 28px !important;
+  font-size: clamp(16px, 4.5vw, 23px) !important;
+}
+
+#display {
+  min-height: 65px !important;
+  font-size: clamp(43px, 11vw, 66px) !important;
+}
+
+.quick-tools {
+  margin: 0 !important;
+  gap: 6px !important;
+}
+
+.quick-tools button {
+  height: clamp(42px, 5.8vh, 58px) !important;
+  min-height: 0 !important;
+  padding: 3px 2px !important;
+  font-size: clamp(10px, 3.2vw, 15px) !important;
+}
+
+.keypad {
+  height: auto !important;
+  min-height: 0 !important;
+  grid-template-rows: repeat(5, clamp(62px, 6.2vh, 90px)) !important;
+  gap: 7px !important;
+}
+
+.keypad button {
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 2px !important;
+  font-size: clamp(19px, 5vw, 27px) !important;
+  border-radius: 15px !important;
+}
+
+/* Keep the calculator footer out of the keypad area */
+#main-app > footer {
+  flex: 0 0 auto;
+  padding: 3px 0 0;
+  font-size: 11px;
+}
+
+@media (max-height: 750px) {
+  .keypad {
+    grid-template-rows: repeat(5, clamp(55px, 6vh, 76px)) !important;
+  }
+
+  #display {
+    font-size: clamp(38px, 10vw, 60px) !important;
+  }
+}
+
+/* Converter, history and settings pages can scroll independently */
+.converter-page.active {
+  display: block !important;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 25px;
+}
+
+/* Loading screen: visible M logo and complete animated name */
+#splash-screen {
+  animation: splash-out .3s ease 2.3s forwards !important;
+  gap: 24px !important;
+}
+
+#splash-screen .splash-logo {
+  display: grid !important;
+  place-items: center !important;
+  width: clamp(85px, 25vw, 110px) !important;
+  height: clamp(85px, 25vw, 110px) !important;
+  font-size: clamp(60px, 19vw, 78px) !important;
+}
+
+#splash-screen .splash-title {
+  width: 0;
+  max-width: calc(100vw - 30px);
+  font-size: clamp(10px, 3.6vw, 18px) !important;
+  animation:
+    splash-typing 1.5s steps(27, end) .05s forwards,
+    cursor-blink .35s step-end infinite,
+    glow 1s ease-in-out infinite alternate !important;
+}
+
+@keyframes splash-typing {
+  from { width: 0; }
+  to { width: 27ch; }
+}
+

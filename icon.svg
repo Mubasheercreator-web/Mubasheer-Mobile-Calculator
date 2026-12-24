@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="100" fill="#0f172a"/>
+  <rect x="70" y="70" width="372" height="372" rx="36" fill="#1e3a5f"/>
+  <rect x="110" y="115" width="292" height="90" rx="16" fill="#0f172a"/>
+  <g fill="#ffffff" font-family="Arial, sans-serif" font-size="54" font-weight="bold" text-anchor="middle">
+    <text x="165" y="285">7</text>
+    <text x="256" y="285">8</text>
+    <text x="347" y="285">9</text>
+    <text x="165" y="370">4</text>
+    <text x="256" y="370">5</text>
+    <text x="347" y="370">+</text>
+  </g>
+  <text x="256" y="178" fill="#93c5fd" font-family="Arial, sans-serif" font-size="44" font-weight="bold" text-anchor="middle">M</text>
+</svg>

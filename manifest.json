@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Mubasheer Calculator",
+  "short_name": "Mubasheer",
+  "description": "Scientific calculator, currency converter and unit converter.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#102642",
+  "theme_color": "#102642",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

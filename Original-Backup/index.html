@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=ac80ac65-a344-40f2-801e-1f3a533d396f
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mubasheer Calculator</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+    <style>
+        * {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 15px;
+}
+
+.calculator {
+    background: #111827;
+    padding: 25px;
+    border-radius: 25px;
+    width: 100%;
+    max-width: 360px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+h2 {
+    color: #ffffff;
+    text-align: center;
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+#display {
+    width: 100%;
+    height: 75px;
+    font-size: 32px;
+    text-align: right;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 2px solid #334155;
+    border-radius: 15px;
+    background: #0f172a;
+    color: #ffffff;
+    outline: none;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    height: 65px;
+    font-size: 23px;
+    font-weight: bold;
+    border: none;
+    border-radius: 15px;
+    background: #334155;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:active {
+    transform: scale(0.93);
+    background: #64748b;
+}
+
+.operator {
+    background: #2563eb;
+}
+
+.operator:active {
+    background: #1d4ed8;
+}
+
+.clear {
+    background: #dc2626;
+}
+
+.clear:active {
+    background: #991b1b;
+}
+
+.equal {
+    background: #16a34a;
+}
+
+.equal:active {
+    background: #15803d;
+  }
+      #clock {
+    color: #93c5fd;
+    text-align: center;
+    font-size: 16px;
+    margin-bottom: 20px;
+    font-weight: bold;
+  }
+      #greeting {
+    color: #fbbf24;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 15px;
+      }
+      .history-button {
+    width: 100%;
+    height: 45px;
+    margin-bottom: 12px;
+    background: #2563eb;
+    font-size: 16px;
+}
+
+#history {
+    color: white;
+    background: #1e293b;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+#history h3 {
+    margin-top: 0;
+}
+
+#history-list {
+    max-height: 150px;
+    overflow-y: auto;
+      }
+      #theme-toggle {
+    background: #2563eb;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    display: block;
+    margin: 10px auto 20px;
+    cursor: pointer;
+  }
+      #mode-toggle {
+    background: #0f766e;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    display: block;
+    margin: 10px auto 20px;
+    cursor: pointer;
+  }
+      body.light-mode {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+body.light-mode .calculator {
+    background: #ffffff;
+}
+
+body.light-mode #display {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+body.light-mode #clock {
+    color: #2563eb;
+}
+
+body.light-mode #greeting {
+    color: #d97706;
+      }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <h2>Mubasheer Calculator</h2>
+<div id="clock"></div>
+      <div id="greeting"></div>
+      <button id="theme-toggle" onclick="toggleTheme()">☀️ Light Mode</button>
+      <button id="mode-toggle" onclick="toggleScientificMode()">
+    Scientific Mode 🧮
+      </button>
+<input type="text" id="display" value="0" readonly>
+
+<button class="history-button" onclick="toggleHistory()">
+    History
+</button>
+
+<div id="history" style="display: none;">
+    <h3>Calculation History</h3>
+    <div id="history-list"></div>
+
+    <button onclick="clearHistory()">Clear History</button>
+</div>
+
+        <div class="buttons">
+
+    <button class="clear" onclick="clearDisplay()">C</button>
+    <button onclick="copyAnswer()">COPY</button>
+    <button onclick="deleteNumber()">DEL</button>
+    <button class="operator" onclick="percentage()">%</button>
+
+    <button onclick="addNumber('7')">7</button>
+    <button onclick="addNumber('8')">8</button>
+    <button onclick="addNumber('9')">9</button>
+    <button class="operator" onclick="addOperator('/')">÷</button>
+
+    <button onclick="addNumber('4')">4</button>
+    <button onclick="addNumber('5')">5</button>
+    <button onclick="addNumber('6')">6</button>
+    <button class="operator" onclick="addOperator('*')">×</button>
+
+    <button onclick="addNumber('1')">1</button>
+    <button onclick="addNumber('2')">2</button>
+    <button onclick="addNumber('3')">3</button>
+    <button class="operator" onclick="addOperator('-')">−</button>
+
+    <button onclick="addNumber('0')">0</button>
+    <button onclick="addNumber('.')">.</button>
+    <button class="equal" onclick="calculate()">=</button>
+    <button class="operator" onclick="addOperator('+')">+</button>
+        </div>
+<div id="scientific-buttons" style="display: none;">
+
+    <div class="buttons scientific-grid">
+
+        <button onclick="scientificFunction('sin')">sin</button>
+        <button onclick="scientificFunction('cos')">cos</button>
+        <button onclick="scientificFunction('tan')">tan</button>
+        <button onclick="scientificFunction('sqrt')">√</button>
+
+        <button onclick="scientificFunction('asin')">sin⁻¹</button>
+        <button onclick="scientificFunction('acos')">cos⁻¹</button>
+        <button onclick="scientificFunction('atan')">tan⁻¹</button>
+        <button onclick="scientificFunction('square')">x²</button>
+
+        <button onclick="scientificFunction('cube')">x³</button>
+        <button onclick="scientificFunction('log')">log</button>
+        <button onclick="scientificFunction('ln')">ln</button>
+        <button onclick="scientificFunction('reciprocal')">1/x</button>
+
+        <button onclick="addNumber('(')">(</button>
+        <button onclick="addNumber(')')">)</button>
+        <button onclick="addNumber('π')">π</button>
+        <button onclick="addNumber('e')">e</button>
+
+        <button onclick="addOperator('^')">xʸ</button>
+        <button onclick="scientificFunction('factorial')">x!</button>
+        <button onclick="scientificFunction('percent')">MOD</button>
+        <button onclick="addNumber('Ans')">Ans</button>
+
+    </div>
+
+</div>
+    </div>
+
+    <script>
+        let display = document.getElementById("display");
+      let expression = "";
+      let lastAnswer = 0;
+      let angleMode = "DEG";
+      /** @type {{calculation: string, answer: string}[]} */
+let historyList = JSON.parse(
+    localStorage.getItem("calculatorHistory") || "[]"
+);
+
+/** @param {string} calculation
+ * @param {string} answer
+ */
+function saveHistory(calculation, answer) {
+    historyList.unshift({
+        calculation: calculation,
+        answer: answer
+    });
+
+    // Keep only the latest 20 calculations
+    historyList = historyList.slice(0, 20);
+
+    localStorage.setItem(
+        "calculatorHistory",
+        JSON.stringify(historyList)
+    );
+
+    showHistory();
+}
+
+function showHistory() {
+    let historyContainer = document.getElementById("history-list");
+
+    historyContainer.innerHTML = "";
+
+    if (historyList.length === 0) {
+        historyContainer.innerHTML = "<p>No calculations yet.</p>";
+        return;
+    }
+historyList.forEach(function(item) {
+        let entry = document.createElement("p");
+
+        entry.textContent =
+    item.calculation + " = " + item.answer;
+
+entry.style.cursor = "pointer";
+
+entry.onclick = function() {
+    expression = item.calculation;
+    display.value = expression;
+};
+
+historyContainer.appendChild(entry);
+    });
+}
+
+function toggleHistory() {
+    let history = document.getElementById("history");
+
+    if (history.style.display === "none") {
+        history.style.display = "block";
+        showHistory();
+    } else {
+        history.style.display = "none";
+    }
+}
+
+function clearHistory() {
+  if (!confirm("Are you sure you want to clear history?")) {
+        return;
+      }
+    historyList = [];
+
+    localStorage.removeItem("calculatorHistory");
+
+    showHistory();
+      }
+/** @param {string} number */
+function addNumber(number) {
+    if (expression === "Error") {
+        expression = "";
+    }
+
+    // Prevent two decimal points in one number
+    if (number === ".") {
+        let parts = expression.split(/[+\-*/]/);
+        let currentNumber = parts[parts.length - 1];
+
+        if (currentNumber.includes(".")) {
+            return;
+        }
+
+        if (currentNumber === "") {
+            number = "0.";
+        }
+    }
+
+    expression += number;
+    display.value = expression;
+}
+/** @param {string} operator */
+function addOperator(operator) {
+    if (expression === "" || expression === "Error") {
+        return;
+    }
+
+    // Replace the previous operator if one was tapped twice
+    if (/[+\-*\/]$/.test(expression)) {
+        expression = expression.slice(0, -1);
+    }
+
+    expression += operator;
+    display.value = expression;
+}
+
+function percentage() {let originalExpression = expression;
+    if (expression === "" || expression === "Error") {
+        return;
+    }
+
+    try {
+        // Find the last operator
+        let operatorIndex = Math.max(
+            expression.lastIndexOf("+"),
+            expression.lastIndexOf("-"),
+            expression.lastIndexOf("*"),
+            expression.lastIndexOf("/")
+        );
+
+        // Get the number before and after the operator
+        let firstPart = expression.slice(0, operatorIndex);
+        let lastPart = expression.slice(operatorIndex + 1);
+
+        let operator = expression[operatorIndex];
+
+        // Convert the last number into a percentage
+        let percentageValue = Number(lastPart) / 100;
+
+        // Calculate the percentage based on the operator
+        if (operator === "+") {
+            let firstNumber = Function(
+                '"use strict"; return (' + firstPart + ')'
+            )();
+
+            expression = String(
+                firstNumber + (firstNumber * percentageValue)
+            );
+
+        } else if (operator === "-") {
+            let firstNumber = Function(
+                '"use strict"; return (' + firstPart + ')'
+            )();
+
+            expression = String(
+                firstNumber - (firstNumber * percentageValue)
+            );
+
+        } else if (operator === "*") {
+            expression = String(
+                Number(firstPart) * percentageValue
+            );
+
+        } else if (operator === "/") {
+            expression = String(
+                Number(firstPart) / percentageValue
+            );
+
+        } else {
+            // If there is no operator, convert the number to a percentage
+            expression = String(Number(expression) / 100);
+        }
+
+        display.value = expression;
+saveHistory(originalExpression + "%", expression);
+    } catch {
+        display.value = "Error";
+        expression = "Error";
+    }
+}
+function calculate() {
+    try {
+        if (expression === "") return;
+let originalExpression = expression;
+      let result = evaluateExpression(expression);
+
+        if (!Number.isFinite(result)) {
+            throw new Error();
+        }
+      lastAnswer = result;
+        expression = String(
+            Math.round(result * 100000000) / 100000000
+        );
+
+        display.value = expression;
+saveHistory(originalExpression, expression);
+    } catch {
+        display.value = "Error";
+        expression = "Error";
+    }
+}
+
+function clearDisplay() {
+    expression = "";
+    display.value = "0";
+}
+
+function deleteNumber() {
+    if (expression === "Error") {
+        clearDisplay();
+        return;
+    }
+
+    expression = expression.slice(0, -1);
+    display.value = expression || "0";
+      }
+   function copyAnswer() {
+    navigator.clipboard.writeText(display.value)
+        .then(function() {
+            alert("Answer copied!");
+        })
+        .catch(function() {
+            alert("Copy failed. Try again.");
+        });
+      }
+      function updateClock() {
+    let now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleDateString("en-GB", {
+            timeZone: "Africa/Lagos"
+        }) + " | " +
+        now.toLocaleTimeString("en-US", {
+            timeZone: "Africa/Lagos",
+            hour12: true
+        });
+        let lagosHour = Number(new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Africa/Lagos",
+        hour: "2-digit",
+        hourCycle: "h23"
+    }).format(new Date()));
+
+    let greeting;
+
+    if (lagosHour >= 5 && lagosHour < 12) {
+        greeting = "Good Morning ☀️";
+    } else if (lagosHour >= 12 && lagosHour < 17) {
+        greeting = "Good Afternoon 🌤️";
+    } else if (lagosHour >= 17 && lagosHour < 21) {
+        greeting = "Good Evening 🌆";
+    } else {
+        greeting = "Good Night 🌙";
+    }
+
+    document.getElementById("greeting").textContent = greeting;
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+      function toggleTheme() {
+    document.body.classList.toggle("light-mode");
+
+    let button = document.getElementById("theme-toggle");
+
+    if (document.body.classList.contains("light-mode")) {
+        button.textContent = "🌙 Dark Mode";
+    } else {
+        button.textContent = "☀️ Light Mode";
+    }
+      }
+      function toggleScientificMode() {
+    let normalButtons = document.querySelector(".buttons:not(.scientific-grid)");
+    let scientificButtons = document.getElementById("scientific-buttons");
+    let modeButton = document.getElementById("mode-toggle");
+
+    if (scientificButtons.style.display === "none") {
+        normalButtons.style.display = "none";
+        scientificButtons.style.display = "block";
+        modeButton.textContent = "Normal Mode";
+    } else {
+        normalButtons.style.display = "";
+        scientificButtons.style.display = "none";
+        modeButton.textContent = "Scientific Mode 🧮";
+    }
+// @ts-ignore
+      }
+   function scientificFunction(name = "") {
+
+    if (expression === "Error") {
+        expression = "";
+    }
+
+    if (["sin", "cos", "tan", "asin", "acos", "atan", "sqrt", "log", "ln"].includes(name)) {
+        expression += name + "(";
+    }
+
+    else if (name === "square" && expression !== "") {
+        expression = "(" + expression + ")^2";
+    }
+
+    else if (name === "cube" && expression !== "") {
+        expression = "(" + expression + ")^3";
+    }
+
+    else if (name === "reciprocal" && expression !== "") {
+        expression = "1/(" + expression + ")";
+    }
+
+    else if (name === "factorial" && expression !== "") {
+        expression += "!";
+    }
+
+    else if (name === "percent" && expression !== "") {
+        expression += "%";
+    }
+
+    display.value = expression;
+      }
+  /** @param {string} input */
+  function tokenize(input) {
+    let tokens = [];
+    let number = "";
+
+    for (let i = 0; i < input.length; i++) {
+        let char = input[i];
+
+        if (/[0-9.]/.test(char)) {
+            number += char;
+        } else {
+            if (number !== "") {
+                tokens.push(Number(number));
+                number = "";
+            }
+
+            if (char === "π") {
+                tokens.push(Math.PI);
+            } else if (char === "e") {
+                tokens.push(Math.E);
+            } else if (char === "A" && input.slice(i, i + 3) === "Ans") {
+                tokens.push(lastAnswer);
+                i += 2;
+            } else if (/[a-z]/i.test(char)) {
+                let name = char;
+
+                while (i + 1 < input.length && /[a-z]/i.test(input[i + 1])) {
+                    name += input[++i];
+                }
+
+                tokens.push(name);
+            } else if ("+-*/^()%!".includes(char)) {
+                tokens.push(char);
+            } else if (char === " ") {
+                continue;
+            } else {
+                throw new Error("Invalid input");
+            }
+        }
+    }
+
+    if (number !== "") {
+        tokens.push(Number(number));
+    }
+
+    return tokens;
+      }
+/** @param {string} input */
+      function evaluateExpression(input) {
+    let tokens = tokenize(input);
+    let position = 0;
+
+    function current() {
+        return tokens[position];
+    }
+/** @param {string | number} value */
+    function match(value) {
+        if (current() === value) {
+            position++;
+            return true;
+        }
+        return false;
+    }
+
+    function parseExpression() {
+        let value = parseTerm();
+
+        while (current() === "+" || current() === "-") {
+            let operator = current();
+            position++;
+
+            let nextValue = parseTerm();
+
+            if (operator === "+") {
+                value += nextValue;
+            } else {
+                value -= nextValue;
+            }
+        }
+
+        return value;
+    }
+
+    function parseTerm() {
+        let value = parseUnary();
+
+        while (["*", "/", "%"].includes(current())) {
+            let operator = current();
+            position++;
+
+            let nextValue = parseUnary();
+
+            if (operator === "*") {
+                value *= nextValue;
+            } else if (operator === "/") {
+                value /= nextValue;
+            } else {
+                value %= nextValue;
+            }
+        }
+
+        return value;
+    }
+
+    function parseUnary() {
+        if (match("+")) {
+            return parseUnary();
+        }
+
+        if (match("-")) {
+            return -parseUnary();
+        }
+
+        return parsePower();
+    }
+
+    function parsePower() {
+        let value = parsePrimary();
+
+        if (match("^")) {
+            value = Math.pow(value, parseUnary());
+        }
+
+        return value;
+    }
+
+    function parsePrimary() {
+        let value = current();
+
+        if (typeof value === "number") {
+            position++;
+        } else if (match("(")) {
+            value = parseExpression();
+
+            if (!match(")")) {
+                throw new Error("Missing bracket");
+            }
+        } else if (typeof value === "string") {
+            position++;
+
+            if (typeof current() === "string" && current() === "(") {
+                position++;
+
+                let argument = parseExpression();
+
+                if (!match(")")) {
+                    throw new Error("Missing bracket");
+                }
+
+                if (value === "sin") {
+                    value = Math.sin(angleMode === "DEG" ? argument * Math.PI / 180 : argument);
+                } else if (value === "cos") {
+                    value = Math.cos(angleMode === "DEG" ? argument * Math.PI / 180 : argument);
+                } else if (value === "tan") {
+                    value = Math.tan(angleMode === "DEG" ? argument * Math.PI / 180 : argument);
+                } else if (value === "asin") {
+                    value = Math.asin(argument) * 180 / Math.PI;
+                } else if (value === "acos") {
+                    value = Math.acos(argument) * 180 / Math.PI;
+                } else if (value === "atan") {
+                    value = Math.atan(argument) * 180 / Math.PI;
+                } else if (value === "sqrt") {
+                    value = Math.sqrt(argument);
+                } else if (value === "log") {
+                    value = Math.log10(argument);
+                } else if (value === "ln") {
+                    value = Math.log(argument);
+                } else {
+                    throw new Error("Unknown function");
+                }
+            } else {
+                throw new Error("Unexpected value");
+            }
+        } else {
+            throw new Error("Invalid expression");
+        }
+
+        while (match("!")) {
+            if (value < 0 || !Number.isInteger(value) || value > 170) {
+                throw new Error("Invalid factorial");
+            }
+
+            let result = 1;
+
+            for (let i = 2; i <= value; i++) {
+                result *= i;
+            }
+
+            value = result;
+        }
+
+        return value;
+    }
+
+    let result = parseExpression();
+
+    if (position < tokens.length) {
+        throw new Error("Invalid expression");
+    }
+
+    return result;
+      }
+    </script>
+
+</body>
+</html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="ac80ac65-a344-40f2-801e-1f3a533d396f" data-app-host="app.netlify.com" data-account-tier="free"></script>
